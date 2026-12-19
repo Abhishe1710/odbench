@@ -1,0 +1,10 @@
+# Acceptance criteria for a thin-and-light laptop running on CPU only.
+# Every check must pass for a model variant to be shippable on this device class.
+device: "Thin & light laptop, CPU only (fallback path)"
+checks:
+  latency_ms.p95: {max: 5.0}        # keeps the feature feeling instant
+  memory_added_mb: {max: 150}       # budget next to Office, browser and Teams
+  model_size_mb: {max: 10}          # download and disk budget for updates
+  first_run_ms: {max: 200}          # cold start when the feature is first used
+  quality.top1_agreement: {min: 0.98}
+  quality.cosine_similarity_min: {min: 0.99}

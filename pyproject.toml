@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "odbench"
+version = "0.1.0"
+description = "On-device AI readiness benchmark for ONNX models: latency, memory, INT8 quality and acceptance criteria"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Abhishek Kumar"}]
+dependencies = ["onnxruntime>=1.17", "numpy>=1.24", "psutil>=5.9", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+quant = ["onnx>=1.15"]
+dev = ["pytest>=7", "onnx>=1.15"]
+
+[project.scripts]
+odbench = "odbench.cli:main"
+
+[tool.setuptools]
+packages = ["odbench"]

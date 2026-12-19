@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Readiness report on the CI runner (FP32 + INT8)
+        run: |
+          odbench synth models/mlp.onnx --hidden 1024 --layers 4
+          odbench evaluate models/mlp.onnx --criteria examples/criteria_thin_laptop_cpu.yaml --quantize --out reports
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-${{ matrix.os }}-py${{ matrix.python }}
+          path: reports/
